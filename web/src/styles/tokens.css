@@ -1,0 +1,22 @@
+:root {
+  --bg-0: #04060f;
+  --bg-1: #0a1230;
+  --ink: #eef3ff;
+  --ink-dim: #aab7d8;
+  --ink-faint: #7080a8;
+  --cyan: #6ee7ff;
+  --amber: #ffc857;
+  --green: #5be9a6;
+  --red: #ff6b7a;
+  --accent: var(--cyan);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --stroke-strong: rgba(255, 255, 255, 0.22);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --topbar-h: 64px;
+  --pad: clamp(14px, 2.2vw, 32px);
+  color-scheme: dark;
+}

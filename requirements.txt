@@ -1,0 +1,4 @@
+mediapipe
+ursina
+opencv-python<5
+numpy

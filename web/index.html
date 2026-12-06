@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atlas del Sistema Solar · Explora con tus manos</title>
+  <meta name="description" content="Explora el Sol y los ocho planetas en 3D usando gestos de mano con tu cámara, el mouse o la pantalla táctil. Gira, acerca y descubre sus datos." />
+  <meta name="theme-color" content="#04060f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atlas del Sistema Solar · Explora con tus manos" />
+  <meta property="og:description" content="Planetas en 3D controlados con gestos de mano, mouse o pantalla táctil." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body data-view="welcome">
+  <div class="sky" id="sky" aria-hidden="true"><i class="sky__nebula"></i></div>
+
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand" aria-label="Ir al inicio">
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9be7ff"/><stop offset=".55" stop-color="#3f7dff"/><stop offset="1" stop-color="#101a55"/></radialGradient></defs><circle cx="32" cy="32" r="17" fill="url(#lg)"/><ellipse cx="32" cy="34" rx="29" ry="9" fill="none" stroke="#ffc857" stroke-width="3" transform="rotate(-18 32 34)"/></svg>
+        <span><b>Atlas</b> del Sistema Solar</span>
+      </a>
+      <div class="topbar__actions">
+        <span class="status" id="status" data-tone="idle" role="status"><i class="dot"></i><span id="status-text">Sin cámara</span></span>
+        <button class="icon-btn" id="btn-camera" type="button" aria-label="Activar o desactivar la cámara" title="Cámara">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-1.6A1 1 0 0 1 10 4h4a1 1 0 0 1 .8.4L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-help" type="button" aria-label="Ayuda: cómo usar los gestos" title="Ayuda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="views">
+      <!-- BIENVENIDA -->
+      <section id="welcome" class="view" aria-labelledby="welcome-title">
+        <div class="hero">
+          <div class="hero__copy">
+            <p class="eyebrow">Experiencia interactiva en 3D</p>
+            <h1 id="welcome-title">Explora el Sistema Solar<br /><em>con tus manos</em></h1>
+            <p class="lead">Apunta, mantén y pellizca frente a tu cámara para abrir cada planeta, girarlo y acercarte a sus datos. También funciona con mouse y pantalla táctil.</p>
+            <div class="cta">
+              <button class="btn btn--primary" id="start-camera" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-1.6A1 1 0 0 1 10 4h4a1 1 0 0 1 .8.4L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+                Activar cámara
+              </button>
+              <button class="btn btn--ghost" id="start-pointer" type="button">Usar mouse / táctil</button>
+            </div>
+            <div class="welcome-status" id="welcome-status" role="status" aria-live="polite" hidden>
+              <div class="progress"><i id="welcome-progress"></i></div>
+              <p id="welcome-message"></p>
+            </div>
+            <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tu cámara se procesa solo en tu navegador. No se envía ni se guarda ningún video.</p>
+          </div>
+          <div class="hero__planet" id="hero-planet" aria-hidden="true"></div>
+        </div>
+        <ul class="gestures" id="gestures">
+          <li class="gesture glass"><span class="gesture__icon">☝️</span><div><h3>Apunta</h3><p>Mueve el dedo índice para mover el cursor.</p></div></li>
+          <li class="gesture glass"><span class="gesture__icon">⏱️</span><div><h3>Mantén 2 s</h3><p>Deja el cursor sobre un planeta para abrirlo.</p></div></li>
+          <li class="gesture glass"><span class="gesture__icon">🤏</span><div><h3>Pellizca y mueve</h3><p>Junta pulgar e índice para girar el planeta.</p></div></li>
+          <li class="gesture glass"><span class="gesture__icon">🙌</span><div><h3>Dos manos</h3><p>Pellizca con ambas: sepáralas para acercar, gíralas para inclinar.</p></div></li>
+          <li class="gesture glass"><span class="gesture__icon">✋</span><div><h3>Palma abierta</h3><p>Muéstrala 1 s para volver atrás.</p></div></li>
+        </ul>
+      </section>
+
+      <!-- GALERÍA -->
+      <section id="gallery" class="view" hidden aria-labelledby="gallery-title">
+        <div class="gallery__head">
+          <h1 id="gallery-title">Cuerpos del Sistema Solar</h1>
+          <p class="hint" id="gallery-hint">Mantén el dedo <b>2 s</b> sobre un planeta para verlo en 3D</p>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- DETALLE -->
+      <section id="detail" class="view" hidden aria-labelledby="detail-name">
+        <div class="detail__stage" id="detail-stage">
+          <div class="detail__view" id="detail-view" aria-hidden="true"></div>
+          <button class="back" id="back" type="button">
+            <svg class="back__ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="back__track" cx="24" cy="24" r="21"/><circle class="back__prog" cx="24" cy="24" r="21" pathLength="1"/></svg>
+            <svg class="back__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <span>Volver</span>
+          </button>
+          <nav class="detail__nav" aria-label="Cambiar de planeta">
+            <button class="navbtn" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span><i class="navbtn__bar"></i></button>
+            <button class="navbtn navbtn--next" id="next" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><i class="navbtn__bar"></i></button>
+          </nav>
+          <p class="detail__hints"><span>🤏 Pellizca y mueve: girar</span><span>🙌 Dos manos: zoom e inclinación</span><span>✋ Palma abierta: volver</span></p>
+        </div>
+        <aside class="detail__panel glass" id="detail-panel" aria-live="polite"></aside>
+      </section>
+    </main>
+
+    <footer class="credits">
+      Texturas: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0) ·
+      Detección de manos: <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a> ·
+      3D: <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>
+    </footer>
+  </div>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div id="cursor" aria-hidden="true" hidden>
+    <svg viewBox="0 0 64 64"><circle class="cursor__track" cx="32" cy="32" r="26"/><circle class="cursor__prog" cx="32" cy="32" r="26" pathLength="1"/></svg>
+    <i class="cursor__core"></i>
+  </div>
+
+  <aside id="camera-preview" class="glass" hidden aria-label="Vista previa de tu cámara">
+    <video id="cam-video" playsinline muted></video>
+    <canvas id="cam-overlay" width="320" height="240"></canvas>
+    <span class="preview__label"><i class="dot"></i>Tu cámara</span>
+    <button class="preview__toggle" id="preview-toggle" type="button" aria-label="Ocultar vista previa">−</button>
+  </aside>
+
+  <dialog id="help" class="glass">
+    <form method="dialog"><button class="icon-btn help__close" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    <h2>Cómo usar los gestos</h2>
+    <ul class="gestures gestures--list" id="help-gestures"></ul>
+    <p class="help__note">Sin cámara: haz clic o toca una tarjeta para abrirla, arrastra para girar, usa la rueda o dos dedos para acercar y <kbd>Esc</kbd> para volver.</p>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

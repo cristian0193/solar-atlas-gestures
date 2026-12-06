@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+.claude/settings.local.json
+
+# Web: dependencias y salidas de build
+web/node_modules/
+web/dist/
+# Web: generados por web/scripts/sync-assets.mjs (se regeneran en predev/prebuild)
+web/public/textures/
+web/public/models/
+web/public/wasm/
+web/src/data/planets.json
