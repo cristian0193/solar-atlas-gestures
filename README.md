@@ -56,6 +56,9 @@ web/                            Versión web (Vite + Three.js + MediaPipe tasks-
 docs/                           Capturas del README
 ```
 
+## Licencia
+Código bajo licencia [MIT](LICENSE). Las texturas de `assets/` y el modelo de manos conservan sus propias licencias (ver abajo).
+
 ## Créditos y licencias
 - Texturas: [Solar System Scope](https://www.solarsystemscope.com/textures/) — CC BY 4.0.
 - Detección de manos: [MediaPipe](https://ai.google.dev/edge/mediapipe) — Apache 2.0.
